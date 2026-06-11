@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Sticky nav height — keep in sync with SiteNav (h-14 / sm:h-16 + safe area) */
+  --site-header-h: calc(3.5rem + env(safe-area-inset-top, 0px));
+
+  /* World Wealth View — dark fintech palette, keyed to the globe's canvas */
+  --background: #0b1018;
+  --surface: #111a28;
+  --surface-raised: #162132;
+  --foreground: #e8edf5;
+  --muted: #8fa0b8;
+  --accent: #5dcaa5;
+  --accent-strong: #1d9e75;
+  --accent-deep: #085041;
+  --flow: #ef9f27;
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-header-h: calc(4rem + env(safe-area-inset-top, 0px));
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
+  --color-flow: var(--flow);
+  --color-line: var(--line);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Range slider styled to the accent color (globe flow-speed control) */
+input[type="range"] {
+  accent-color: var(--accent-strong);
+}
+input[type="checkbox"] {
+  accent-color: var(--accent-strong);
+}
+
+@keyframes pyramid-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pyramid-fade-in {
+  animation: pyramid-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyramid-fade-in {
+    animation: none;
+  }
+}
+
+/* Logo "live tracking" dot — radar-style ping */
+@keyframes tgw-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.tgw-ping {
+  animation: tgw-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tgw-ping {
+    animation: none;
+    opacity: 0;
+  }
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
@@ -43,6 +44,7 @@ export default function RootLayout({
         <SiteNav />
         <div className="min-w-0 flex-1">{children}</div>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
